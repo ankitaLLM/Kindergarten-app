@@ -1,0 +1,211 @@
+:root {
+    /* iOS / Kid-Friendly Palette */
+    --color-primary: #FF3B30;
+    /* iOS Red */
+    --color-secondary: #5856D6;
+    /* iOS Indigo */
+    --color-accent: #FFCC00;
+    /* iOS Yellow */
+    --color-success: #34C759;
+    /* iOS Green */
+    --color-warning: #FF9500;
+    /* iOS Orange */
+    --color-text: #000000;
+    --color-bg: #F2F2F7;
+    /* iOS System Gray 6 */
+    --color-white: #FFFFFF;
+    --color-glass: rgba(255, 255, 255, 0.8);
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+    --spacing-xl: 48px;
+
+    /* Safe Areas */
+    --safe-top: env(safe-area-inset-top, 20px);
+    --safe-bottom: env(safe-area-inset-bottom, 20px);
+
+    /* Border Radius */
+    --radius-sm: 10px;
+    --radius-md: 20px;
+    --radius-lg: 30px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.12);
+    --shadow-button: none;
+
+    /* Fonts */
+    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-body: var(--font-main);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    padding-top: var(--safe-top);
+    padding-bottom: calc(80px + var(--safe-bottom));
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+button {
+    font-family: var(--font-main);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    user-select: none;
+}
+
+/* Utility Classes */
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: var(--spacing-sm);
+}
+
+.glass {
+    background: var(--color-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s;
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+}
+
+/* Animations */
+@keyframes popIn {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-pop {
+    animation: popIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Dark Mode Support (System Preference OR Manual Class) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #000000;
+        --color-text: #FFFFFF;
+        --color-glass: rgba(30, 30, 30, 0.8);
+        --shadow-sm: 0 1px 2px rgba(255, 255, 255, 0.1);
+        --shadow-md: 0 4px 12px rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Manual Dark Mode Override */
+body.dark-mode {
+    --color-bg: #000000;
+    --color-text: #FFFFFF;
+    --color-glass: rgba(30, 30, 30, 0.8);
+    --shadow-sm: 0 1px 2px rgba(255, 255, 255, 0.1);
+    --shadow-md: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* Dark Mode Specific Styles (Applied if system dark OR body.dark-mode) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #000000;
+    }
+
+    .screen-home .animate-pop,
+    .screen-dashboard>div>div,
+    .screen-assessment>div>div {
+        background-color: #1C1C1E !important;
+        color: #FFFFFF;
+    }
+
+    h3,
+    p,
+    span,
+    label {
+        color: #FFFFFF !important;
+    }
+
+    .app-layout nav {
+        background-color: rgba(30, 30, 30, 0.8);
+        border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+    }
+
+    header {
+        background-color: rgba(30, 30, 30, 0.8);
+    }
+
+    header h1 {
+        color: #FFFFFF;
+    }
+}
+
+body.dark-mode {
+    background-color: #000000;
+}
+
+body.dark-mode .screen-home .animate-pop,
+body.dark-mode .screen-dashboard>div>div,
+body.dark-mode .screen-assessment>div>div {
+    background-color: #1C1C1E !important;
+    color: #FFFFFF;
+}
+
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+    color: #FFFFFF !important;
+}
+
+body.dark-mode .app-layout nav {
+    background-color: rgba(30, 30, 30, 0.8);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode header {
+    background-color: rgba(30, 30, 30, 0.8);
+}
+
+body.dark-mode header h1 {
+    color: #FFFFFF;
+}

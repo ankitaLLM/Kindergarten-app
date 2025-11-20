@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Kindergarten Learning App</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Content will be injected here by the router -->
+    </div>
+
+    <!-- Utils -->
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/sound.js"></script>
+
+    <!-- Components -->
+    <script src="js/components/ui.js"></script>
+    <script src="js/components/layout.js"></script>
+
+    <!-- Screens -->
+    <script src="js/screens/home.js"></script>
+    <script src="js/screens/literacy.js"></script>
+    <script src="js/screens/numeracy.js"></script>
+    <script src="js/screens/shapes.js"></script>
+    <script src="js/screens/science.js"></script>
+    <script src="js/screens/social.js"></script>
+    <script src="js/screens/art.js"></script>
+    <script src="js/screens/finemotor.js"></script>
+    <script src="js/screens/calendar.js"></script>
+    <script src="js/screens/assessment.js"></script>
+    <script src="js/screens/dashboard.js"></script>
+
+    <!-- Main App -->
+    <script src="js/app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then((reg) => console.log('Service Worker Registered', reg))
+                    .catch((err) => console.log('Service Worker Failed', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
